@@ -1,0 +1,138 @@
+const authGoogleService = require('../services/auth.google.service');
+const logger =  require('../utils/logger');
+
+const { NODE_ENV } = require('../config/environment');
+
+const getGoogleAuthUrl = async (req, res, next) => {
+    try {
+        const url = await authGoogleService.getGoogleAuthUrl();
+        logger.info(`Handled GET /auth/google/url request`);
+        res.status(200).json({
+          success: true,
+          data: { url }
+        });
+    } catch (error) {
+        res.status(error.status || 500).json({
+          success: false,
+          message: error.message,
+          data: null
+        });
+        next(error);
+    }
+};
+
+const loginWithGoogle = async (req, res, next) => {
+  try {
+    const { code } = req.body;
+    const { usuario, token } = await authGoogleService.loginWithGoogle(code);
+
+    res.cookie('auth_token', token, {
+      httpOnly: true,
+      secure: NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 24 * 60 * 60 * 1000 // 1 día
+    });
+
+    logger.info('Handled POST /auth/google/login request', { usuario_id: usuario.id });
+
+    res.status(200).json({
+      success: true,
+      message: 'Inicio de sesión con Google exitoso',
+      data: { usuario }
+    });
+  } catch (error) {
+    res.status(error.status || 401).json({
+      success: false,
+      message: error.message || 'Error al iniciar sesión con Google',
+      data: null
+    });
+    next(error);
+  }
+};
+
+const registerWithGoogle = async (req, res, next) => {
+  try {
+    const { code } = req.body;
+    const { usuario, token } = await authGoogleService.registerWithGoogle(code);
+
+    res.cookie('auth_token', token, {
+      httpOnly: true,
+      secure: NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 24 * 60 * 60 * 1000
+    });
+
+    logger.info('Handled POST /auth/google/register request', { usuario_id: usuario.id });
+
+    res.status(201).json({
+      success: true,
+      message: 'Registro con Google exitoso',
+      data: { usuario }
+    });
+  } catch (error) {
+    res.status(error.status || 400).json({
+      success: false,
+      message: error.message || 'Error al registrar con Google',
+      data: null
+    });
+    next(error);
+  }
+};
+
+const getGoogleCallback = async (req, res, next) => {
+  try {
+    const { code } = req.query;
+
+    logger.info('Handled GET /auth/google/callback request');
+
+    res.status(200).json({
+      success: true,
+      message: 'Código recibido correctamente',
+      code: code
+    });
+  } catch (error) {
+    res.status(error.status || 500).json({
+      success: false,
+      message: error.message || 'Error al obtener callback con Google',
+      code: null
+    });
+    next(error);
+  }
+};
+
+const authenticateWithGoogle = async (req, res, next) => {
+  try {
+    const { code } = req.body;
+    const { usuario, token } = await authGoogleService.authenticateWithGoogle(code);
+
+    res.cookie('auth_token', token, {
+      httpOnly: true,
+      secure: NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 24 * 60 * 60 * 1000
+    });
+
+    logger.info('Handled POST /auth/google/authenticate request', { usuario_id: usuario.id });
+
+    res.status(201).json({
+      success: true,
+      message: 'Autenticación con Google exitoso',
+      data: { usuario }
+    });
+  } catch (error) {
+    res.status(error.status || 400).json({
+      success: false,
+      message: error.message || 'Error al autenticar con Google',
+      data: null
+    });
+    next(error);
+  }
+};
+
+module.exports = {
+  getGoogleAuthUrl,
+  loginWithGoogle,
+  registerWithGoogle,
+  getGoogleCallback,
+  authenticateWithGoogle
+};

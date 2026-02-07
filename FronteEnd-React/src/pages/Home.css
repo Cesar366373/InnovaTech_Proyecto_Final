@@ -1,0 +1,79 @@
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #ffffff; 
+  font-family: 'Inter', -apple-system, sans-serif; 
+  padding: 2rem;
+}
+
+
+.login-container h1 {
+  margin-bottom: 2.5rem;
+  color: #1a1a1a;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+
+.login-container .login-error {
+  color: #e53e3e;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background-color: #fff5f5;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+}
+
+
+.login-container button {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.8rem 1.2rem;
+  margin: 0.6rem 0;
+  border: 1px solid transparent;
+  border-radius: 12px; 
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-container button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.login-container button:active {
+  transform: translateY(0);
+}
+
+
+.boton-google {
+  background-color: #ffffff;
+  color: #3c4043;
+  border: 1px solid #e0e0e0 !important; 
+}
+
+.boton-microsoft {
+  background-color: #2f2f2f; 
+  color: #ffffff;
+}
+
+.login-container button:disabled {
+  background-color: #f5f5f5;
+  color: #afafaf;
+  cursor: not-allowed;
+  border: 1px solid #eeeeee;
+}

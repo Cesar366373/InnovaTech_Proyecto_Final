@@ -1,0 +1,149 @@
+.ordenes-container {
+  padding: 3rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: #1a1a1a;
+}
+
+.ordenes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.ordenes-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ordenes-container button {
+  padding: 0.6rem 1rem;
+  margin: 0.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.boton-crear {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.boton-modificar {
+  background-color: #f5f5f5;
+  color: #666;
+  border: 1px solid #e5e5e5 !important;
+}
+
+.boton-eliminar {
+  background-color: #fff1f2;
+  color: #be123c;
+}
+
+.boton-ver-detalle {
+  background-color: #eff6ff;
+  color: #1e40af;
+}
+
+.boton-cerrar,
+.boton-atras {
+  background-color: #ffffff;
+  color: #666;
+  border: 1px solid #e5e5e5 !important;
+}
+
+.ordenes-tabla, .detalle-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 2rem;
+}
+
+.ordenes-tabla th, 
+.detalle-table th {
+  background-color: #fafafa;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.ordenes-tabla td,
+.detalle-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.95rem;
+}
+
+.detalle-table tfoot td {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #000;
+  border-top: 2px solid #f0f0f0;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-detalle, .modal-form {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 550px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-form label {
+  display: block;
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background-color: #fafafa;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.modal-form input:focus {
+  outline: none;
+  border-color: #000;
+  background-color: #fff;
+}
+
+.modal-form div {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
